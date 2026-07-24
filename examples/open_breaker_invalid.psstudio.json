@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "project_open_breaker",
+  "name": "Open Breaker and Unsourced Island",
+  "description": "An intentionally invalid benchmark. The open breaker isolates the load bus; validation should report an unsourced island and block load flow.",
+  "system_base_mva": 100.0,
+  "buses": [
+    {"id": "b1", "name": "Source", "bus_type": "Slack", "nominal_kv": 115.0},
+    {"id": "b2", "name": "Isolated Load", "bus_type": "PQ", "nominal_kv": 115.0}
+  ],
+  "external_grids": [{"id": "grid", "name": "Utility", "connected_bus": "b1", "voltage_pu": 1.0}],
+  "generators": [],
+  "lines": [{"id": "line", "name": "Switched Feeder", "from_bus": "b1", "to_bus": "b2", "resistance": 0.02, "reactance": 0.15, "charging_susceptance": 0.0, "impedance_unit": "pu", "mva_rating": 100.0}],
+  "transformers": [],
+  "loads": [{"id": "load", "name": "Isolated Load", "connected_bus": "b2", "active_power_mw": 20.0, "reactive_power_mvar": 8.0}],
+  "shunts": [],
+  "switches": [{"id": "breaker", "name": "Open Feeder Breaker", "kind": "Circuit Breaker", "is_closed": false, "normal_closed": true, "controlled_equipment_id": "line"}],
+  "measurements": [],
+  "diagram_positions": {"b1": {"x": -220.0, "y": 0.0}, "b2": {"x": 220.0, "y": 0.0}}
+}
+

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "project_two_bus",
+  "name": "Two-Bus Source and Load",
+  "description": "Observe voltage drop, source output, and line losses while supplying a 50 MW + 20 MVAr load.",
+  "system_base_mva": 100.0,
+  "buses": [
+    {"id": "bus_slack", "name": "Source Bus", "bus_type": "Slack", "nominal_kv": 230.0},
+    {"id": "bus_load", "name": "Load Bus", "bus_type": "PQ", "nominal_kv": 230.0, "minimum_voltage_pu": 0.9}
+  ],
+  "external_grids": [
+    {"id": "grid_1", "name": "Utility Source", "connected_bus": "bus_slack", "voltage_pu": 1.0}
+  ],
+  "generators": [],
+  "lines": [
+    {"id": "line_1", "name": "Source-Load Line", "from_bus": "bus_slack", "to_bus": "bus_load", "resistance": 0.02, "reactance": 0.2, "charging_susceptance": 0.0, "impedance_unit": "pu", "mva_rating": 100.0}
+  ],
+  "transformers": [],
+  "loads": [
+    {"id": "load_1", "name": "Industrial Load", "connected_bus": "bus_load", "active_power_mw": 50.0, "reactive_power_mvar": 20.0}
+  ],
+  "shunts": [],
+  "switches": [],
+  "measurements": [],
+  "diagram_positions": {
+    "bus_slack": {"x": -220.0, "y": 0.0},
+    "bus_load": {"x": 220.0, "y": 0.0}
+  }
+}
+

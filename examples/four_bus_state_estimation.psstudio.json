@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "project_state_estimation",
+  "name": "Four-Bus State-Estimation Example",
+  "description": "A solved-model input and measurement set reserved for Phase 5 weighted least-squares state estimation. AC load flow works now; measurement estimation is not yet enabled.",
+  "system_base_mva": 100.0,
+  "buses": [
+    {"id": "b1", "name": "Reference", "bus_type": "Slack", "nominal_kv": 230.0},
+    {"id": "b2", "name": "Bus 2", "bus_type": "PQ", "nominal_kv": 230.0, "minimum_voltage_pu": 0.9},
+    {"id": "b3", "name": "Bus 3", "bus_type": "PQ", "nominal_kv": 230.0, "minimum_voltage_pu": 0.9},
+    {"id": "b4", "name": "Bus 4", "bus_type": "PQ", "nominal_kv": 230.0, "minimum_voltage_pu": 0.9}
+  ],
+  "external_grids": [{"id": "grid", "name": "Reference Source", "connected_bus": "b1", "voltage_pu": 1.02}],
+  "generators": [],
+  "lines": [
+    {"id": "l12", "name": "Line 1-2", "from_bus": "b1", "to_bus": "b2", "resistance": 0.02, "reactance": 0.14, "charging_susceptance": 0.01, "impedance_unit": "pu", "mva_rating": 100.0},
+    {"id": "l13", "name": "Line 1-3", "from_bus": "b1", "to_bus": "b3", "resistance": 0.025, "reactance": 0.16, "charging_susceptance": 0.01, "impedance_unit": "pu", "mva_rating": 100.0},
+    {"id": "l24", "name": "Line 2-4", "from_bus": "b2", "to_bus": "b4", "resistance": 0.018, "reactance": 0.12, "charging_susceptance": 0.01, "impedance_unit": "pu", "mva_rating": 90.0},
+    {"id": "l34", "name": "Line 3-4", "from_bus": "b3", "to_bus": "b4", "resistance": 0.015, "reactance": 0.10, "charging_susceptance": 0.01, "impedance_unit": "pu", "mva_rating": 90.0}
+  ],
+  "transformers": [],
+  "loads": [
+    {"id": "load2", "name": "Load 2", "connected_bus": "b2", "active_power_mw": 30.0, "reactive_power_mvar": 12.0},
+    {"id": "load3", "name": "Load 3", "connected_bus": "b3", "active_power_mw": 25.0, "reactive_power_mvar": 10.0},
+    {"id": "load4", "name": "Load 4", "connected_bus": "b4", "active_power_mw": 35.0, "reactive_power_mvar": 15.0}
+  ],
+  "shunts": [], "switches": [],
+  "measurements": [
+    {"id": "m_v1", "name": "V Reference", "measurement_type": "Voltage Magnitude", "value": 1.021, "standard_deviation": 0.005, "connected_bus": "b1"},
+    {"id": "m_v2", "name": "V Bus 2", "measurement_type": "Voltage Magnitude", "value": 0.981, "standard_deviation": 0.006, "connected_bus": "b2"},
+    {"id": "m_v4", "name": "V Bus 4 Bad", "measurement_type": "Voltage Magnitude", "value": 1.080, "standard_deviation": 0.006, "connected_bus": "b4"},
+    {"id": "m_p2", "name": "P Injection 2", "measurement_type": "Bus P Injection", "value": -0.301, "standard_deviation": 0.015, "connected_bus": "b2"},
+    {"id": "m_p12", "name": "P Flow 1-2", "measurement_type": "Branch P Flow", "value": 0.452, "standard_deviation": 0.015, "connected_branch": "l12", "from_end": true},
+    {"id": "m_q12", "name": "Q Flow 1-2", "measurement_type": "Branch Q Flow", "value": 0.151, "standard_deviation": 0.02, "connected_branch": "l12", "from_end": true},
+    {"id": "m_p24", "name": "P Flow 2-4", "measurement_type": "Branch P Flow", "value": 0.160, "standard_deviation": 0.015, "connected_branch": "l24", "from_end": true}
+  ],
+  "diagram_positions": {
+    "b1": {"x": -260.0, "y": -160.0}, "b2": {"x": 260.0, "y": -160.0},
+    "b3": {"x": -260.0, "y": 180.0}, "b4": {"x": 260.0, "y": 180.0}
+  }
+}
+

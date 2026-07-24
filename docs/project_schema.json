@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:four-bus-power-system-studio:project-schema:1",
+  "title": "Four Bus Power System Studio Project",
+  "type": "object",
+  "required": ["schema_version", "name", "system_base_mva", "buses"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string"},
+    "name": {"type": "string", "minLength": 1},
+    "description": {"type": "string"},
+    "system_base_mva": {"type": "number", "exclusiveMinimum": 0},
+    "created_utc": {"type": "string"},
+    "modified_utc": {"type": "string"},
+    "buses": {"type": "array", "maxItems": 4, "items": {"$ref": "#/$defs/bus"}},
+    "external_grids": {"type": "array", "items": {"$ref": "#/$defs/external_grid"}},
+    "generators": {"type": "array", "items": {"$ref": "#/$defs/generator"}},
+    "lines": {"type": "array", "items": {"$ref": "#/$defs/line"}},
+    "transformers": {"type": "array", "items": {"$ref": "#/$defs/transformer"}},
+    "loads": {"type": "array", "items": {"$ref": "#/$defs/load"}},
+    "shunts": {"type": "array", "items": {"$ref": "#/$defs/shunt"}},
+    "switches": {"type": "array", "items": {"$ref": "#/$defs/switch"}},
+    "measurements": {"type": "array", "items": {"$ref": "#/$defs/measurement"}},
+    "diagram_positions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["x", "y"],
+        "properties": {"x": {"type": "number"}, "y": {"type": "number"}}
+      }
+    },
+    "last_study_summary": {"type": "object"}
+  },
+  "$defs": {
+    "equipment": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "in_service": {"type": "boolean", "default": true}
+      }
+    },
+    "bus": {
+      "allOf": [
+        {"$ref": "#/$defs/equipment"},
+        {"type": "object", "required": ["nominal_kv", "bus_type"], "properties": {
+          "nominal_kv": {"type": "number", "exclusiveMinimum": 0},
+          "bus_type": {"enum": ["Slack", "PV", "PQ"]},
+          "initial_voltage_pu": {"type": "number", "exclusiveMinimum": 0},
+          "initial_angle_deg": {"type": "number"},
+          "minimum_voltage_pu": {"type": "number", "exclusiveMinimum": 0},
+          "maximum_voltage_pu": {"type": "number", "exclusiveMinimum": 0},
+          "base_mva": {"type": "number", "exclusiveMinimum": 0}
+        }}
+      ]
+    },
+    "external_grid": {
+      "allOf": [{"$ref": "#/$defs/equipment"}, {"type": "object", "required": ["connected_bus"], "properties": {
+        "connected_bus": {"type": "string"}, "voltage_pu": {"type": "number"}, "angle_deg": {"type": "number"},
+        "short_circuit_mva": {"type": "number"}, "x_over_r": {"type": "number"},
+        "minimum_p_mw": {"type": "number"}, "maximum_p_mw": {"type": "number"},
+        "minimum_q_mvar": {"type": "number"}, "maximum_q_mvar": {"type": "number"}
+      }}]
+    },
+    "generator": {
+      "allOf": [{"$ref": "#/$defs/equipment"}, {"type": "object", "required": ["connected_bus"], "properties": {
+        "connected_bus": {"type": "string"}, "active_power_mw": {"type": "number"}, "voltage_setpoint_pu": {"type": "number"},
+        "minimum_p_mw": {"type": "number"}, "maximum_p_mw": {"type": "number"},
+        "minimum_q_mvar": {"type": "number"}, "maximum_q_mvar": {"type": "number"},
+        "positive_sequence_r_pu": {"type": "number"}, "positive_sequence_x_pu": {"type": "number"}
+      }}]
+    },
+    "line": {
+      "allOf": [{"$ref": "#/$defs/equipment"}, {"type": "object", "required": ["from_bus", "to_bus"], "properties": {
+        "from_bus": {"type": "string"}, "to_bus": {"type": "string"}, "resistance": {"type": "number"},
+        "reactance": {"type": "number"}, "charging_susceptance": {"type": "number"}, "impedance_unit": {"enum": ["pu", "ohm"]},
+        "mva_rating": {"type": "number", "exclusiveMinimum": 0}, "length_km": {"type": "number", "minimum": 0}
+      }}]
+    },
+    "transformer": {
+      "allOf": [{"$ref": "#/$defs/equipment"}, {"type": "object", "required": ["from_bus", "to_bus"], "properties": {
+        "from_bus": {"type": "string"}, "to_bus": {"type": "string"}, "primary_kv": {"type": "number"},
+        "secondary_kv": {"type": "number"}, "mva_rating": {"type": "number"}, "impedance_percent": {"type": "number"},
+        "x_over_r": {"type": "number"}, "tap_ratio": {"type": "number"}, "phase_shift_deg": {"type": "number"},
+        "minimum_tap": {"type": "number"}, "maximum_tap": {"type": "number"}, "tap_step": {"type": "number"}
+      }}]
+    },
+    "load": {
+      "allOf": [{"$ref": "#/$defs/equipment"}, {"type": "object", "required": ["connected_bus"], "properties": {
+        "connected_bus": {"type": "string"}, "active_power_mw": {"type": "number"}, "reactive_power_mvar": {"type": "number"},
+        "load_model": {"type": "string"}, "constant_power_percent": {"type": "number"},
+        "constant_current_percent": {"type": "number"}, "constant_impedance_percent": {"type": "number"}
+      }}]
+    },
+    "shunt": {
+      "allOf": [{"$ref": "#/$defs/equipment"}, {"type": "object", "required": ["connected_bus", "kind"], "properties": {
+        "connected_bus": {"type": "string"}, "kind": {"enum": ["Capacitor", "Reactor"]}, "reactive_power_mvar": {"type": "number"},
+        "nominal_kv": {"type": "number"}, "number_of_steps": {"type": "integer", "minimum": 1},
+        "active_steps": {"type": "integer", "minimum": 0}, "switched": {"type": "boolean"}
+      }}]
+    },
+    "switch": {
+      "allOf": [{"$ref": "#/$defs/equipment"}, {"type": "object", "required": ["controlled_equipment_id"], "properties": {
+        "kind": {"enum": ["Circuit Breaker", "Disconnect Switch"]}, "is_closed": {"type": "boolean"},
+        "normal_closed": {"type": "boolean"}, "controlled_equipment_id": {"type": "string"},
+        "current_rating_a": {"type": ["number", "null"]}
+      }}]
+    },
+    "measurement": {
+      "allOf": [{"$ref": "#/$defs/equipment"}, {"type": "object", "properties": {
+        "measurement_type": {"enum": ["Voltage Magnitude", "Bus P Injection", "Bus Q Injection", "Branch P Flow", "Branch Q Flow", "Branch Current"]},
+        "value": {"type": "number"}, "standard_deviation": {"type": "number", "exclusiveMinimum": 0},
+        "connected_bus": {"type": "string"}, "connected_branch": {"type": "string"},
+        "from_end": {"type": "boolean"}, "rejected": {"type": "boolean"}
+      }}]
+    }
+  }
+}

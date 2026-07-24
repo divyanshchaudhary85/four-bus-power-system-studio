@@ -1,0 +1,52 @@
+name: Tagged Windows release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install project and build tools
+        run: python -m pip install -e ".[dev]"
+      - name: Build portable application
+        run: |
+          python packaging/generate_icon.py
+          powershell -ExecutionPolicy Bypass -File packaging/build_executable.ps1
+          Compress-Archive -Path dist/FourBusPowerSystemStudio -DestinationPath "dist/FourBusPowerSystemStudio-${env:GITHUB_REF_NAME}-portable.zip"
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+      - name: Build installer
+        run: powershell -ExecutionPolicy Bypass -File packaging/build_installer.ps1
+      - name: Create checksums
+        shell: pwsh
+        run: |
+          $files = @(
+            "dist/FourBusPowerSystemStudio-${env:GITHUB_REF_NAME}-portable.zip",
+            "dist/installer/FourBusPowerSystemStudio-0.4.1-Setup.exe"
+          )
+          $lines = foreach ($file in $files) {
+            $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash.ToLower()
+            "$hash  $(Split-Path -Leaf $file)"
+          }
+          Set-Content -Encoding utf8 -Path dist/SHA256SUMS.txt -Value $lines
+      - name: Publish GitHub release
+        shell: pwsh
+        run: |
+          gh release create "$env:GITHUB_REF_NAME" `
+            "dist/FourBusPowerSystemStudio-${env:GITHUB_REF_NAME}-portable.zip" `
+            "dist/installer/FourBusPowerSystemStudio-0.4.1-Setup.exe" `
+            "dist/SHA256SUMS.txt" `
+            --generate-notes --verify-tag

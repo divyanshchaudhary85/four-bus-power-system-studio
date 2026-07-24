@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "project_transformer_tap",
+  "name": "Transformer Tap Demonstration",
+  "description": "Change the transformer tap ratio manually between 0.90 and 1.10 and observe the 115 kV bus voltage. Automatic tap control is a later enhancement.",
+  "system_base_mva": 100.0,
+  "buses": [
+    {"id": "hv", "name": "230 kV Grid", "bus_type": "Slack", "nominal_kv": 230.0},
+    {"id": "lv", "name": "115 kV Load", "bus_type": "PQ", "nominal_kv": 115.0, "minimum_voltage_pu": 0.9}
+  ],
+  "external_grids": [{"id": "grid", "name": "230 kV Utility", "connected_bus": "hv", "voltage_pu": 1.02}],
+  "generators": [], "lines": [],
+  "transformers": [
+    {"id": "t1", "name": "230/115 kV Transformer", "from_bus": "hv", "to_bus": "lv", "primary_kv": 230.0, "secondary_kv": 115.0, "mva_rating": 75.0, "impedance_percent": 10.0, "x_over_r": 12.0, "tap_ratio": 1.0, "phase_shift_deg": 0.0, "minimum_tap": 0.9, "maximum_tap": 1.1, "tap_step": 0.0125}
+  ],
+  "loads": [{"id": "load", "name": "Substation Load", "connected_bus": "lv", "active_power_mw": 40.0, "reactive_power_mvar": 15.0}],
+  "shunts": [], "switches": [], "measurements": [],
+  "diagram_positions": {"hv": {"x": -220.0, "y": 0.0}, "lv": {"x": 220.0, "y": 0.0}}
+}
+

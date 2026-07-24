@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "project_graph_learning_demo",
+  "name": "Multi-Voltage Graph-Learning Demo",
+  "description": "Original educational example inspired by public topology-aware grid-modeling ideas: buses are graph nodes, branches are graph edges, measurements are features, and solved power flow provides physics labels. This is not Pravah data, code, or a trained model.",
+  "system_base_mva": 100.0,
+  "buses": [
+    {"id": "b_grid", "name": "Grid Interface", "bus_type": "Slack", "nominal_kv": 230.0, "initial_voltage_pu": 1.03},
+    {"id": "b_renew", "name": "Renewable Hub", "bus_type": "PV", "nominal_kv": 230.0, "initial_voltage_pu": 1.02},
+    {"id": "b_region", "name": "Regional Substation", "bus_type": "PQ", "nominal_kv": 115.0, "minimum_voltage_pu": 0.92},
+    {"id": "b_town", "name": "Town Supply", "bus_type": "PQ", "nominal_kv": 33.0, "minimum_voltage_pu": 0.92}
+  ],
+  "external_grids": [
+    {"id": "grid", "name": "Bulk Power Grid", "connected_bus": "b_grid", "voltage_pu": 1.03, "short_circuit_mva": 8000.0, "x_over_r": 12.0}
+  ],
+  "generators": [
+    {"id": "gen_renew", "name": "Renewable Plant Equivalent", "connected_bus": "b_renew", "active_power_mw": 55.0, "voltage_setpoint_pu": 1.02, "minimum_p_mw": 0.0, "maximum_p_mw": 90.0, "minimum_q_mvar": -35.0, "maximum_q_mvar": 45.0}
+  ],
+  "lines": [
+    {"id": "line_230", "name": "230 kV Intertie", "from_bus": "b_grid", "to_bus": "b_renew", "resistance": 0.012, "reactance": 0.10, "charging_susceptance": 0.02, "impedance_unit": "pu", "mva_rating": 150.0, "length_km": 70.0}
+  ],
+  "transformers": [
+    {"id": "tx_230_115", "name": "230/115 kV Transformer", "from_bus": "b_renew", "to_bus": "b_region", "primary_kv": 230.0, "secondary_kv": 115.0, "mva_rating": 100.0, "impedance_percent": 10.0, "x_over_r": 12.0, "tap_ratio": 1.0, "phase_shift_deg": 0.0, "minimum_tap": 0.9, "maximum_tap": 1.1, "tap_step": 0.00625},
+    {"id": "tx_115_33", "name": "115/33 kV Transformer", "from_bus": "b_region", "to_bus": "b_town", "primary_kv": 115.0, "secondary_kv": 33.0, "mva_rating": 60.0, "impedance_percent": 8.0, "x_over_r": 10.0, "tap_ratio": 1.0, "phase_shift_deg": 0.0, "minimum_tap": 0.9, "maximum_tap": 1.1, "tap_step": 0.0125}
+  ],
+  "loads": [
+    {"id": "load_region", "name": "Regional Demand", "connected_bus": "b_region", "active_power_mw": 35.0, "reactive_power_mvar": 14.0},
+    {"id": "load_town", "name": "Town Demand", "connected_bus": "b_town", "active_power_mw": 25.0, "reactive_power_mvar": 11.0}
+  ],
+  "shunts": [
+    {"id": "cap_town", "name": "Town Capacitor Bank", "connected_bus": "b_town", "kind": "Capacitor", "reactive_power_mvar": 6.0, "nominal_kv": 33.0, "number_of_steps": 3, "active_steps": 2, "switched": true}
+  ],
+  "switches": [],
+  "measurements": [
+    {"id": "m_v_grid", "name": "Grid Voltage Sensor", "measurement_type": "Voltage Magnitude", "value": 1.03, "standard_deviation": 0.005, "connected_bus": "b_grid"},
+    {"id": "m_v_town", "name": "Town Voltage Sensor", "measurement_type": "Voltage Magnitude", "value": 0.98, "standard_deviation": 0.008, "connected_bus": "b_town"},
+    {"id": "m_p_intertie", "name": "Intertie MW Sensor", "measurement_type": "Branch P Flow", "value": 0.08, "standard_deviation": 0.015, "connected_branch": "line_230", "from_end": true},
+    {"id": "m_p_region", "name": "Regional Injection Sensor", "measurement_type": "Bus P Injection", "value": -0.35, "standard_deviation": 0.015, "connected_bus": "b_region"},
+    {"id": "m_i_town", "name": "Town Transformer Current", "measurement_type": "Branch Current", "value": 0.45, "standard_deviation": 0.02, "connected_branch": "tx_115_33", "from_end": false}
+  ],
+  "diagram_positions": {
+    "b_grid": {"x": -420.0, "y": -100.0},
+    "b_renew": {"x": -120.0, "y": -100.0},
+    "b_region": {"x": 180.0, "y": -100.0},
+    "b_town": {"x": 480.0, "y": -100.0}
+  }
+}

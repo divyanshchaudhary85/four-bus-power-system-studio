@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "project_four_bus",
+  "name": "Four-Bus Meshed Transmission System",
+  "description": "Inspect loop flows, voltage profile, line loading, and total losses in a small meshed network.",
+  "system_base_mva": 100.0,
+  "buses": [
+    {"id": "b1", "name": "North Grid", "bus_type": "Slack", "nominal_kv": 230.0},
+    {"id": "b2", "name": "West Generation", "bus_type": "PV", "nominal_kv": 230.0},
+    {"id": "b3", "name": "East Load", "bus_type": "PQ", "nominal_kv": 230.0, "minimum_voltage_pu": 0.9},
+    {"id": "b4", "name": "South Load", "bus_type": "PQ", "nominal_kv": 230.0, "minimum_voltage_pu": 0.9}
+  ],
+  "external_grids": [
+    {"id": "grid", "name": "North Utility", "connected_bus": "b1", "voltage_pu": 1.04}
+  ],
+  "generators": [
+    {"id": "gen", "name": "West Generator", "connected_bus": "b2", "active_power_mw": 70.0, "voltage_setpoint_pu": 1.02, "minimum_q_mvar": -60.0, "maximum_q_mvar": 100.0}
+  ],
+  "lines": [
+    {"id": "l12", "name": "North-West", "from_bus": "b1", "to_bus": "b2", "resistance": 0.015, "reactance": 0.12, "charging_susceptance": 0.02, "impedance_unit": "pu", "mva_rating": 120.0},
+    {"id": "l13", "name": "North-East", "from_bus": "b1", "to_bus": "b3", "resistance": 0.02, "reactance": 0.16, "charging_susceptance": 0.02, "impedance_unit": "pu", "mva_rating": 100.0},
+    {"id": "l24", "name": "West-South", "from_bus": "b2", "to_bus": "b4", "resistance": 0.02, "reactance": 0.14, "charging_susceptance": 0.02, "impedance_unit": "pu", "mva_rating": 100.0},
+    {"id": "l34", "name": "East-South", "from_bus": "b3", "to_bus": "b4", "resistance": 0.0125, "reactance": 0.10, "charging_susceptance": 0.02, "impedance_unit": "pu", "mva_rating": 100.0},
+    {"id": "l23", "name": "West-East Tie", "from_bus": "b2", "to_bus": "b3", "resistance": 0.025, "reactance": 0.20, "charging_susceptance": 0.01, "impedance_unit": "pu", "mva_rating": 90.0}
+  ],
+  "transformers": [],
+  "loads": [
+    {"id": "load_3", "name": "East Load", "connected_bus": "b3", "active_power_mw": 80.0, "reactive_power_mvar": 30.0},
+    {"id": "load_4", "name": "South Load", "connected_bus": "b4", "active_power_mw": 60.0, "reactive_power_mvar": 25.0}
+  ],
+  "shunts": [],
+  "switches": [],
+  "measurements": [],
+  "diagram_positions": {
+    "b1": {"x": -260.0, "y": -160.0},
+    "b2": {"x": 260.0, "y": -160.0},
+    "b3": {"x": -260.0, "y": 180.0},
+    "b4": {"x": 260.0, "y": 180.0}
+  }
+}
+

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "project_shunt",
+  "name": "Four-Bus System with Shunt Compensation",
+  "description": "Run the case, switch the 20 MVAr capacitor active steps between 0 and 2, and compare South Bus voltage and feeder losses.",
+  "system_base_mva": 100.0,
+  "buses": [
+    {"id": "b1", "name": "Grid", "bus_type": "Slack", "nominal_kv": 115.0},
+    {"id": "b2", "name": "North", "bus_type": "PQ", "nominal_kv": 115.0, "minimum_voltage_pu": 0.9},
+    {"id": "b3", "name": "Central", "bus_type": "PQ", "nominal_kv": 115.0, "minimum_voltage_pu": 0.9},
+    {"id": "b4", "name": "South", "bus_type": "PQ", "nominal_kv": 115.0, "minimum_voltage_pu": 0.9}
+  ],
+  "external_grids": [{"id": "grid", "name": "115 kV Utility", "connected_bus": "b1", "voltage_pu": 1.03}],
+  "generators": [],
+  "lines": [
+    {"id": "l12", "name": "Feeder 1-2", "from_bus": "b1", "to_bus": "b2", "resistance": 0.012, "reactance": 0.09, "charging_susceptance": 0.0, "impedance_unit": "pu", "mva_rating": 90.0},
+    {"id": "l23", "name": "Feeder 2-3", "from_bus": "b2", "to_bus": "b3", "resistance": 0.015, "reactance": 0.11, "charging_susceptance": 0.0, "impedance_unit": "pu", "mva_rating": 80.0},
+    {"id": "l34", "name": "Feeder 3-4", "from_bus": "b3", "to_bus": "b4", "resistance": 0.018, "reactance": 0.13, "charging_susceptance": 0.0, "impedance_unit": "pu", "mva_rating": 70.0}
+  ],
+  "transformers": [],
+  "loads": [
+    {"id": "load2", "name": "North Load", "connected_bus": "b2", "active_power_mw": 20.0, "reactive_power_mvar": 8.0},
+    {"id": "load3", "name": "Central Load", "connected_bus": "b3", "active_power_mw": 25.0, "reactive_power_mvar": 12.0},
+    {"id": "load4", "name": "South Load", "connected_bus": "b4", "active_power_mw": 20.0, "reactive_power_mvar": 12.0}
+  ],
+  "shunts": [
+    {"id": "cap4", "name": "South Capacitor Bank", "connected_bus": "b4", "kind": "Capacitor", "reactive_power_mvar": 20.0, "nominal_kv": 115.0, "number_of_steps": 2, "active_steps": 2, "switched": true}
+  ],
+  "switches": [],
+  "measurements": [],
+  "diagram_positions": {
+    "b1": {"x": -360.0, "y": 0.0}, "b2": {"x": -120.0, "y": 0.0},
+    "b3": {"x": 120.0, "y": 0.0}, "b4": {"x": 360.0, "y": 0.0}
+  }
+}
+

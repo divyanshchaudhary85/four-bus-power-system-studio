@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="background" x1="28" y1="22" x2="226" y2="234" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#312e81"/>
+      <stop offset="0.55" stop-color="#6d28d9"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#111827" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="52" fill="url(#background)"/>
+  <g fill="none" stroke="#dbeafe" stroke-linecap="round" stroke-linejoin="round"
+     stroke-width="10" filter="url(#shadow)">
+    <path d="M58 67h140M58 189h140M67 58v140M189 58v140"/>
+    <path d="M67 67l122 122M189 67L67 189" opacity=".72"/>
+  </g>
+  <g fill="#f8fafc" stroke="#4338ca" stroke-width="7" filter="url(#shadow)">
+    <circle cx="67" cy="67" r="18"/>
+    <circle cx="189" cy="67" r="18"/>
+    <circle cx="67" cy="189" r="18"/>
+    <circle cx="189" cy="189" r="18"/>
+  </g>
+  <path d="M139 73l-39 60h29l-13 51 41-67h-29z"
+        fill="#fde047" stroke="#713f12" stroke-linejoin="round" stroke-width="5"
+        filter="url(#shadow)"/>
+</svg>
